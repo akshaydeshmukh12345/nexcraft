@@ -1,0 +1,389 @@
+/* =========================================
+   GOOGLE FONTS
+========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* =========================================
+   GLOBAL DESIGN TOKENS
+========================================= */
+
+:root {
+  /* BRAND COLORS */
+
+  --color-midnight: #171923;
+  --color-ivory: #f3f0e9;
+  --color-forest: #263a36;
+  --color-champagne: #b69a72;
+
+  /* EXTENDED COLORS */
+
+  --color-dark: #101218;
+  --color-dark-soft: #20232d;
+  --color-dark-card: #222b29;
+
+  --color-forest-light: #344d45;
+  --color-champagne-light: #d0b58d;
+  --color-champagne-dark: #92754e;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* BACKGROUNDS */
+
+  --bg-primary: var(--color-midnight);
+  --bg-secondary: var(--color-ivory);
+  --bg-card-dark: rgba(38, 58, 54, 0.72);
+  --bg-card-light: rgba(255, 255, 255, 0.65);
+
+  /* TEXT COLORS */
+
+  --text-primary: var(--color-ivory);
+  --text-secondary: rgba(243, 240, 233, 0.68);
+  --text-muted: rgba(243, 240, 233, 0.42);
+
+  --text-dark: var(--color-midnight);
+  --text-dark-secondary: #65645f;
+
+  --text-accent: var(--color-champagne);
+
+  /* BORDERS */
+
+  --border-light: rgba(243, 240, 233, 0.12);
+  --border-medium: rgba(243, 240, 233, 0.22);
+  --border-dark: rgba(23, 25, 35, 0.12);
+  --border-accent: rgba(182, 154, 114, 0.4);
+
+  /* TYPOGRAPHY */
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-editorial: "Cormorant Garamond", serif;
+
+  /* FONT SIZES */
+
+  --text-xs: 0.7rem;
+  --text-sm: 0.85rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.8rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+  --text-5xl: 5rem;
+
+  /* FONT WEIGHTS */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* SPACING */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* LAYOUT */
+
+  --container-width: 1440px;
+  --container-padding: 8%;
+
+  /* BORDER RADIUS */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+  --radius-full: 999px;
+
+  /* SHADOWS */
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  --shadow-medium: 0 20px 50px rgba(0, 0, 0, 0.2);
+
+  --shadow-luxury: 0 20px 60px rgba(182, 154, 114, 0.12);
+
+  /* TRANSITIONS */
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.35s ease;
+  --transition-slow: 0.6s ease;
+
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-INDEX */
+
+  --z-background: -1;
+  --z-base: 1;
+  --z-content: 5;
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal: 500;
+  --z-toast: 1000;
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HTML & BODY
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--color-midnight);
+  color: var(--color-ivory);
+
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: 1.6;
+
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   ROOT
+========================================= */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  overflow: clip;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+}
+
+p {
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+  background: var(--color-champagne);
+  color: var(--color-midnight);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-midnight);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-forest-light);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-champagne);
+}
+
+/* =========================================
+   GLOBAL UTILITIES
+========================================= */
+
+.container {
+  width: min(calc(100% - 2 * var(--container-padding)), var(--container-width));
+
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.text-accent {
+  color: var(--color-champagne);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* =========================================
+   BUTTON DEFAULTS
+========================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 24px;
+
+  border-radius: var(--radius-sm);
+
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+
+  transition:
+    transform var(--transition-normal),
+    background var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal);
+
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE GLOBAL SETTINGS
+========================================= */
+
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 6%;
+  }
+
+  .section-padding {
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 7%;
+  }
+
+  .section-padding {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 6%;
+  }
+
+  .section-padding {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

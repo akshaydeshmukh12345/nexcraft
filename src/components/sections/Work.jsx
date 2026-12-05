@@ -1,0 +1,239 @@
+import {
+  ArrowUpRight,
+  Code2,
+  Palette,
+  Clapperboard,
+  Layers3,
+  Sparkles,
+} from "lucide-react";
+
+import "./Work.css";
+
+const projects = [
+  {
+    number: "01",
+    category: "WEB DEVELOPMENT",
+    title: "Digital Experiences",
+    description: "Websites designed to make an impression.",
+    className: "work-card-one",
+    label: "DIGITAL / 001",
+    meta: "DESIGN × TECHNOLOGY",
+    icon: Code2,
+    visualType: "browser",
+  },
+  {
+    number: "02",
+    category: "BRAND & GRAPHIC DESIGN",
+    title: "Visual Identity",
+    description: "Distinctive visuals with a clear point of view.",
+    className: "work-card-two",
+    label: "IDENTITY / 002",
+    meta: "FORM × IDENTITY",
+    icon: Palette,
+    visualType: "identity",
+  },
+  {
+    number: "03",
+    category: "VIDEO & CONTENT",
+    title: "Stories in Motion",
+    description: "Creative storytelling through moving visuals.",
+    className: "work-card-three",
+    label: "MOTION / 003",
+    meta: "MOTION × EMOTION",
+    icon: Clapperboard,
+    visualType: "motion",
+  },
+];
+
+function BrowserVisual() {
+  return (
+    <div className="work-browser">
+      <div className="browser-topbar">
+        <div className="browser-dots">
+          <i />
+          <i />
+          <i />
+        </div>
+
+        <span>YOURBRAND.STUDIO</span>
+        <Layers3 size={15} />
+      </div>
+
+      <div className="browser-content">
+        <span className="browser-small">DIGITAL EXPERIENCE / 001</span>
+
+        <span className="browser-heading">
+          Make your
+          <br />
+          <em>presence</em>
+          <br />
+          matter.
+        </span>
+
+        <div className="browser-bottom">
+          <span>DESIGN WITH PURPOSE.</span>
+
+          <span className="browser-circle">
+            <ArrowUpRight size={20} />
+          </span>
+        </div>
+      </div>
+
+      <div className="browser-side-shape" />
+    </div>
+  );
+}
+
+function IdentityVisual() {
+  return (
+    <div className="identity-poster">
+      <span className="poster-top">STUDIO / VISUAL CULTURE</span>
+
+      <div className="poster-symbol">
+        <div className="poster-ring poster-ring-one" />
+        <div className="poster-ring poster-ring-two" />
+        <span>C.</span>
+      </div>
+
+      <span className="poster-word">FORM</span>
+
+      <div className="poster-bottom">
+        <span>BUILT TO BE DISTINCT.</span>
+        <span>EST. 001</span>
+      </div>
+    </div>
+  );
+}
+
+function MotionVisual() {
+  return (
+    <div className="motion-poster">
+      <div className="motion-orbit motion-orbit-one" />
+      <div className="motion-orbit motion-orbit-two" />
+      <div className="motion-orbit motion-orbit-three" />
+
+      <div className="motion-center">
+        <span>PLAY</span>
+        <Sparkles size={23} />
+      </div>
+
+      <span className="motion-word">MOVE</span>
+      <span className="motion-top">FRAME / FEEL / FLOW</span>
+      <span className="motion-bottom">EVERY FRAME TELLS A STORY.</span>
+    </div>
+  );
+}
+
+function ProjectVisual({ project }) {
+  if (project.visualType === "browser") {
+    return <BrowserVisual />;
+  }
+
+  if (project.visualType === "identity") {
+    return <IdentityVisual />;
+  }
+
+  return <MotionVisual />;
+}
+
+function Work() {
+  return (
+    <section className="work-section section-padding" id="work">
+      <div className="work-container">
+        <div className="work-topline">
+          <span className="section-eyebrow">03 — SELECTED WORK</span>
+
+          <span className="work-topline-note">A COLLECTION OF IDEAS / 001</span>
+        </div>
+
+        <div className="work-header">
+          <div className="work-heading-wrap">
+            <span className="work-kicker">OUR CREATIVE UNIVERSE</span>
+
+            <h2 className="work-heading">
+              Ideas made
+              <br />
+              <span>visible.</span>
+            </h2>
+          </div>
+
+          <div className="work-intro-wrap">
+            <span className="work-intro-index">A NOTE ON OUR WORK</span>
+
+            <p className="work-intro">
+              Different disciplines. Different perspectives. One shared ambition
+              to create work that feels thoughtful, distinctive and impossible
+              to ignore.
+            </p>
+
+            <span className="work-intro-mark">
+              <span />
+              CREATIVE THINKING / 2026
+            </span>
+          </div>
+        </div>
+
+        <div className="work-grid">
+          {projects.map((project) => {
+            const Icon = project.icon;
+
+            return (
+              <article
+                className={`work-card ${project.className}`}
+                key={project.number}
+              >
+                <div className="work-artwork">
+                  <div className="work-art-grid" />
+                  <div className="work-art-glow" />
+
+                  <div className="work-art-top">
+                    <span>{project.label}</span>
+                    <span>{project.number}</span>
+                  </div>
+
+                  <ProjectVisual project={project} />
+
+                  <div className="work-art-bottom">
+                    <span>{project.meta}</span>
+                    <span>CREATIVE COLLECTIVE</span>
+                  </div>
+
+                  <span className="work-art-watermark">{project.number}</span>
+                </div>
+
+                <div className="work-card-info">
+                  <div className="work-card-copy">
+                    <div className="work-category-row">
+                      <span className="work-category">{project.category}</span>
+
+                      <Icon size={17} strokeWidth={1.5} />
+                    </div>
+
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                  </div>
+
+                  <a
+                    href="#contact"
+                    className="work-card-arrow"
+                    aria-label={`Enquire about ${project.title}`}
+                    title={`Enquire about ${project.title}`}
+                  >
+                    <ArrowUpRight size={22} />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="work-bottom">
+          <span>MORE STORIES. MORE POSSIBILITIES.</span>
+          <span>PORTFOLIO — IN PROGRESS</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default Work;
