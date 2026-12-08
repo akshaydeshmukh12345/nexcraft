@@ -1,73 +1,10 @@
+// Homepage service cards and their CSS-built visual previews.
 import {
   ArrowUpRight,
-  Code2,
-  Megaphone,
-  Palette,
-  Clapperboard,
   Sparkles,
 } from "lucide-react";
-
 import { Link } from "react-router-dom";
-import "./Services.css";
-
-const services = [
-  {
-    number: "01",
-    title: "Web Development",
-    shortTitle: "DIGITAL EXPERIENCES",
-    description:
-      "Modern, responsive and high-performance websites built around your brand and business goals.",
-    details: [
-      "Frontend Development",
-      "Backend Development",
-      "Full-Stack Solutions",
-    ],
-    icon: Code2,
-    visual: "web",
-    visualLabel: "CODE / BUILD / LAUNCH",
-    path: "/services/web-development",
-  },
-  {
-    number: "02",
-    title: "Social Media & Digital Marketing",
-    shortTitle: "BRAND CONNECTIONS",
-    description:
-      "Strategic digital presence and creative campaigns that help brands connect with the right audience.",
-    details: [
-      "Social Media Management",
-      "Content Strategy",
-      "Digital Campaigns",
-    ],
-    icon: Megaphone,
-    visual: "marketing",
-    visualLabel: "REACH / ENGAGE / GROW",
-    path: "/services/social-media-marketing",
-  },
-  {
-    number: "03",
-    title: "Graphic Designing",
-    shortTitle: "VISUAL IDENTITIES",
-    description:
-      "Thoughtful visual communication and distinctive design systems that give brands their identity.",
-    details: ["Brand Identity", "Social Media Creatives", "Marketing Design"],
-    icon: Palette,
-    visual: "design",
-    visualLabel: "IMAGINE / DESIGN / DEFINE",
-    path: "/services/graphic-designing",
-  },
-  {
-    number: "04",
-    title: "Video Editing",
-    shortTitle: "MOTION & STORYTELLING",
-    description:
-      "Purposeful visual storytelling through engaging edits, motion and polished video content.",
-    details: ["Reels & Shorts", "Promotional Videos", "Video Post-Production"],
-    icon: Clapperboard,
-    visual: "video",
-    visualLabel: "FRAME / MOTION / STORY",
-    path: "/services/video-editing",
-  },
-];
+import { serviceCatalog } from "../../data/serviceCatalog";
 
 function ServiceArtwork({ visual, label, Icon }) {
   const departmentNumber = {
@@ -253,7 +190,7 @@ function Services() {
         </div>
 
         <div className="services-grid">
-          {services.map((service) => {
+          {serviceCatalog.map((service) => {
             const Icon = service.icon;
 
             return (
@@ -303,10 +240,10 @@ function Services() {
         <div className="services-footer">
           <span>GOOD IDEAS DESERVE GREAT EXECUTION.</span>
 
-          <a href="#contact">
+          <Link to="/start-a-project">
             HAVE A PROJECT IN MIND?
             <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

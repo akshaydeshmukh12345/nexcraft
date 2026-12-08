@@ -1,4 +1,6 @@
+// Social media marketing page with service details and campaign visualizations.
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -20,8 +22,6 @@ import {
   Share2,
   Play,
 } from "lucide-react";
-
-import "./SocialMediaMarketing.css";
 
 const services = [
   {
@@ -104,7 +104,7 @@ const platforms = [
   { name: "YouTube", icon: Youtube, detail: "Video-first reach" },
 ];
 
-const growthData = [28, 38, 32, 48, 42, 58, 51, 68, 62, 78, 72, 92];
+const illustrativeBars = [28, 38, 32, 48, 42, 58, 51, 68, 62, 78, 72, 92];
 
 function Reveal({ children, delay = 0, className = "" }) {
   return (
@@ -141,9 +141,7 @@ function MetricCard({ label, value, growth, icon: Icon, delay = 0 }) {
         {value}
       </motion.strong>
 
-      <span className="sm-metric-growth">
-        <TrendingUp size={12} /> {growth}
-      </span>
+      <span className="sm-metric-growth">{growth}</span>
     </motion.div>
   );
 }
@@ -166,14 +164,14 @@ function MarketingDashboard() {
               <BarChart3 size={17} />
             </div>
             <div>
-              <strong>SOCIAL PULSE</strong>
-              <span>CAMPAIGN ANALYTICS</span>
+              <strong>NEXCRAFT / PREVIEW</strong>
+              <span>ILLUSTRATIVE INTERFACE</span>
             </div>
           </div>
 
           <div className="sm-live-status">
             <span className="sm-live-dot" />
-            LIVE
+            PREVIEW
           </div>
         </div>
 
@@ -182,41 +180,41 @@ function MarketingDashboard() {
         {/* Overview */}
         <div className="sm-dashboard-section-heading">
           <div>
-            <span className="sm-dashboard-eyebrow">PERFORMANCE OVERVIEW</span>
+            <span className="sm-dashboard-eyebrow">ILLUSTRATIVE PREVIEW</span>
             <h3>
-              Campaign insights<span>.</span>
+              Campaign layout<span>.</span>
             </h3>
           </div>
-          <span className="sm-dashboard-period">LAST 30 DAYS</span>
+          <span className="sm-dashboard-period">NO REAL DATA</span>
         </div>
 
         {/* Metrics */}
         <div className="sm-metrics-grid">
           <MetricCard
             label="TOTAL REACH"
-            value="248.6K"
-            growth="+18.4%"
+            value="—"
+            growth="Preview only"
             icon={Eye}
             delay={0.55}
           />
           <MetricCard
             label="ENGAGEMENT"
-            value="8.42%"
-            growth="+12.8%"
+            value="—"
+            growth="Preview only"
             icon={Heart}
             delay={0.68}
           />
           <MetricCard
             label="FOLLOWERS"
-            value="12.8K"
-            growth="+24.6%"
+            value="—"
+            growth="Preview only"
             icon={Users}
             delay={0.81}
           />
           <MetricCard
             label="CLICKS"
-            value="6,420"
-            growth="+16.2%"
+            value="—"
+            growth="Preview only"
             icon={MousePointer2}
             delay={0.94}
           />
@@ -232,10 +230,10 @@ function MarketingDashboard() {
           <div className="sm-chart-heading">
             <div>
               <span className="sm-dashboard-eyebrow">AUDIENCE ACTIVITY</span>
-              <h4>Growth overview</h4>
+              <h4>Illustrative chart layout</h4>
             </div>
             <span className="sm-chart-indicator">
-              <i /> +32.8%
+              <i /> PREVIEW
             </span>
           </div>
 
@@ -248,10 +246,10 @@ function MarketingDashboard() {
             </div>
 
             <div className="sm-chart-bars">
-              {growthData.map((height, index) => (
+              {illustrativeBars.map((height, index) => (
                 <motion.div
                   className={`sm-chart-bar ${
-                    index === growthData.length - 1 ? "is-highlighted" : ""
+                    index === illustrativeBars.length - 1 ? "is-highlighted" : ""
                   }`}
                   key={index}
                   initial={{ height: 0 }}
@@ -267,11 +265,11 @@ function MarketingDashboard() {
           </div>
 
           <div className="sm-chart-labels">
-            <span>01 JUN</span>
-            <span>07 JUN</span>
-            <span>14 JUN</span>
-            <span>21 JUN</span>
-            <span>30 JUN</span>
+            <span>VIEW 01</span>
+            <span>VIEW 02</span>
+            <span>VIEW 03</span>
+            <span>VIEW 04</span>
+            <span>VIEW 05</span>
           </div>
         </motion.div>
 
@@ -306,10 +304,10 @@ function MarketingDashboard() {
           <Heart size={16} fill="currentColor" />
         </div>
         <div>
-          <strong>Engagement up!</strong>
-          <span>Your content is connecting.</span>
+          <strong>Content preview</strong>
+          <span>Illustrative interface only.</span>
         </div>
-        <span className="sm-notification-plus">+24%</span>
+        <span className="sm-notification-plus">DEMO</span>
       </motion.div>
 
       {/* Floating campaign badge */}
@@ -322,8 +320,8 @@ function MarketingDashboard() {
           <Share2 size={16} />
         </div>
         <div>
-          <strong>Campaign active</strong>
-          <span>Across 4 platforms</span>
+          <strong>Campaign planning</strong>
+          <span>Illustrative layout</span>
         </div>
       </motion.div>
 
@@ -562,9 +560,9 @@ export default function SocialMediaMarketing() {
             Have a brand to build, an audience to reach or a campaign to bring
             to life? Let's make it happen.
           </p>
-          <a href="/#contact" className="sm-btn sm-btn-primary">
+          <Link to="/start-a-project" className="sm-btn sm-btn-primary">
             Start a Conversation <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </Reveal>
       </section>
     </main>

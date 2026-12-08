@@ -1,26 +1,21 @@
+// Shared footer with exploration links, project CTA, and current-year notice.
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Instagram,
-  Linkedin,
   MoveUpRight,
 } from "lucide-react";
-
-import "./Footer.css";
+import { Link } from "react-router-dom";
+import { serviceCatalog } from "../../data/serviceCatalog";
 
 const footerLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
-  { label: "Our Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
-];
-
-const services = [
-  "Web Development",
-  "Graphic Design",
-  "Digital Marketing",
-  "Video Editing",
+  { label: "About", to: "/about" },
+  { label: "All Services", to: "/services" },
+  { label: "Portfolio", to: "/work" },
+  { label: "FAQs", to: "/faq" },
+  { label: "Reviews", to: "/reviews" },
+  { label: "Contact", to: "/contact" },
+  { label: "Privacy Policy", to: "/privacy" },
+  { label: "Terms & Conditions", to: "/terms" },
 ];
 
 function Footer() {
@@ -35,11 +30,13 @@ function Footer() {
               INDEPENDENT CREATIVE COLLECTIVE
             </span>
 
-            <a href="#home" className="footer-brand">
-              NexCraftEra<span>.</span>
-            </a>
-
-            <p className="footer-tagline">CRAFTING WHAT'S NEXT.</p>
+            <Link to="/" className="footer-brand" aria-label="NexCraft home">
+              <img
+                src="/images/nexcraft-nc-mark.png"
+                alt="NexCraft NC monogram"
+                className="footer-brand-image"
+              />
+            </Link>
 
             <p className="footer-description">
               Different minds. Different skills. One shared vision. We bring
@@ -53,21 +50,21 @@ function Footer() {
               <span className="footer-column-title">EXPLORE</span>
 
               {footerLinks.map((link) => (
-                <a href={link.href} key={link.label}>
+                <Link to={link.to} key={link.label}>
                   {link.label}
                   <ArrowUpRight size={13} />
-                </a>
+                </Link>
               ))}
             </div>
 
             <div className="footer-column">
               <span className="footer-column-title">WHAT WE DO</span>
 
-              {services.map((service) => (
-                <a href="#services" key={service}>
-                  {service}
+              {serviceCatalog.map((service) => (
+                <Link to={service.path} key={service.category}>
+                  {service.category}
                   <ArrowUpRight size={13} />
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -83,21 +80,21 @@ function Footer() {
               <span>something meaningful.</span>
             </h2>
 
-            <a href="#contact" className="footer-cta-button">
+            <Link to="/start-a-project" className="footer-cta-button">
               START A PROJECT
               <MoveUpRight size={19} />
-            </a>
+            </Link>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <a href="#home" className="footer-back-top">
+          <a href="#root" className="footer-back-top">
             BACK TO TOP
             <ArrowDownRight size={15} />
           </a>
 
           <span className="footer-copyright">
-            © {currentYear} NexCraftEra. ALL RIGHTS RESERVED.
+            © {currentYear} NexCraft. ALL RIGHTS RESERVED.
           </span>
 
           <span className="footer-made">

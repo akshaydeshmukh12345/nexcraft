@@ -1,4 +1,6 @@
+// Web development service page, including capabilities, process, and examples.
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import {
   ArrowDown,
   ArrowDownRight,
@@ -16,8 +18,6 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-
-import "./WebDevelopment.css";
 
 const services = [
   {
@@ -118,7 +118,7 @@ function CodePreview() {
       "02",
       <>
         {" "}
-        brand: <em>"NexCraftEra"</em>,
+        brand: <em>"NexCraft"</em>,
       </>,
     ],
     [
@@ -170,7 +170,7 @@ function CodePreview() {
           <i />
         </div>
 
-        <span>nexcraftera / experience.jsx</span>
+        <span>nexcraft / experience.jsx</span>
 
         <span className="wd-live">
           <i /> LIVE
@@ -335,7 +335,10 @@ function Hero() {
 
 function Intro() {
   return (
-    <section className="wd-intro wd-section" id="wd-intro">
+    <section
+      className="wd-intro wd-section editorial-paper-surface"
+      id="wd-intro"
+    >
       <div className="wd-container">
         <div className="wd-section-label">
           <span>01 — THE APPROACH</span>
@@ -475,7 +478,7 @@ function Process() {
 
 function TechStack() {
   return (
-    <section className="wd-tech wd-section">
+    <section className="wd-tech wd-section editorial-paper-surface editorial-paper-surface--microgrid">
       <div className="wd-container wd-tech-layout">
         <Reveal>
           <div className="wd-section-label">
@@ -541,7 +544,7 @@ function Work() {
 
               <p>
                 Our project showcase is taking shape. Soon, this space will
-                feature selected digital experiences created by NexCraftEra.
+                feature selected digital experiences created by NexCraft.
               </p>
 
               <span className="wd-work-status">
@@ -578,9 +581,9 @@ function FinalCTA() {
             real.
           </p>
 
-          <a className="wd-btn wd-btn-gold" href="/#contact">
+          <Link className="wd-btn wd-btn-gold" to="/start-a-project">
             Start a Conversation <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

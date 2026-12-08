@@ -1,3 +1,4 @@
+// Homepage portfolio cards and the illustrative project previews they contain.
 import {
   ArrowUpRight,
   Code2,
@@ -6,39 +7,38 @@ import {
   Layers3,
   Sparkles,
 } from "lucide-react";
-
-import "./Work.css";
+import { Link } from "react-router-dom";
 
 const projects = [
   {
     number: "01",
-    category: "WEB DEVELOPMENT",
-    title: "Digital Experiences",
-    description: "Websites designed to make an impression.",
+    category: "ILLUSTRATIVE / WEB",
+    title: "Digital Experience Study",
+    description: "An original visual concept, not a published client project.",
     className: "work-card-one",
-    label: "DIGITAL / 001",
+    label: "CONCEPT / 001",
     meta: "DESIGN × TECHNOLOGY",
     icon: Code2,
     visualType: "browser",
   },
   {
     number: "02",
-    category: "BRAND & GRAPHIC DESIGN",
-    title: "Visual Identity",
-    description: "Distinctive visuals with a clear point of view.",
+    category: "ILLUSTRATIVE / IDENTITY",
+    title: "Visual Identity Study",
+    description: "An original visual concept, not a published client project.",
     className: "work-card-two",
-    label: "IDENTITY / 002",
+    label: "CONCEPT / 002",
     meta: "FORM × IDENTITY",
     icon: Palette,
     visualType: "identity",
   },
   {
     number: "03",
-    category: "VIDEO & CONTENT",
-    title: "Stories in Motion",
-    description: "Creative storytelling through moving visuals.",
+    category: "ILLUSTRATIVE / MOTION",
+    title: "Motion Story Study",
+    description: "An original visual concept, not a published client project.",
     className: "work-card-three",
-    label: "MOTION / 003",
+    label: "CONCEPT / 003",
     meta: "MOTION × EMOTION",
     icon: Clapperboard,
     visualType: "motion",
@@ -138,12 +138,17 @@ function ProjectVisual({ project }) {
 
 function Work() {
   return (
-    <section className="work-section section-padding" id="work">
+    <section
+      className="work-section section-padding editorial-paper-surface"
+      id="work"
+    >
       <div className="work-container">
         <div className="work-topline">
-          <span className="section-eyebrow">03 — SELECTED WORK</span>
+          <span className="section-eyebrow">03 — CREATIVE EXPLORATIONS</span>
 
-          <span className="work-topline-note">A COLLECTION OF IDEAS / 001</span>
+          <span className="work-topline-note">
+            ILLUSTRATIVE CONCEPTS / NOT CLIENT PROJECTS
+          </span>
         </div>
 
         <div className="work-header">
@@ -213,14 +218,14 @@ function Work() {
                     <p>{project.description}</p>
                   </div>
 
-                  <a
-                    href="#contact"
+                  <Link
+                    to="/start-a-project"
                     className="work-card-arrow"
                     aria-label={`Enquire about ${project.title}`}
                     title={`Enquire about ${project.title}`}
                   >
                     <ArrowUpRight size={22} />
-                  </a>
+                  </Link>
                 </div>
               </article>
             );
@@ -229,7 +234,7 @@ function Work() {
 
         <div className="work-bottom">
           <span>MORE STORIES. MORE POSSIBILITIES.</span>
-          <span>PORTFOLIO — IN PROGRESS</span>
+          <span>CONCEPT VISUALS ONLY / PORTFOLIO IN PROGRESS</span>
         </div>
       </div>
     </section>

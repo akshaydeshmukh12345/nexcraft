@@ -1,3 +1,4 @@
+// Video editing service page with editing workflow and deliverable examples.
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -20,7 +21,6 @@ import {
   Clock3,
   Layers3,
 } from "lucide-react";
-import "./VideoEditing.css";
 
 const services = [
   {
@@ -244,7 +244,7 @@ function TimelineArtwork() {
 
 export default function VideoEditing() {
   return (
-    <main className="ve-page">
+    <main className="ve-page editorial-paper-surface">
       {/* HERO */}
       <section className="ve-hero">
         <div className="ve-hero-grid" />
@@ -299,7 +299,7 @@ export default function VideoEditing() {
       </section>
 
       {/* INTRO */}
-      <section className="ve-intro">
+      <section className="ve-intro editorial-paper-surface">
         <div className="ve-container ve-intro-grid">
           <Reveal>
             <span className="ve-section-label">MORE THAN JUST EDITING</span>
@@ -427,7 +427,7 @@ export default function VideoEditing() {
       </section>
 
       {/* PROCESS */}
-      <section className="ve-process">
+      <section className="ve-process editorial-paper-surface editorial-paper-surface--microgrid">
         <div className="ve-container">
           <Reveal className="ve-process-heading">
             <span className="ve-section-label">HOW WE WORK</span>
@@ -509,12 +509,12 @@ export default function VideoEditing() {
               Your next great video starts with an idea. Let's turn yours into
               something worth watching.
             </p>
-            <a
-              href="mailto:hello@nexcraftera.com"
+            <Link
+                to="/start-a-project"
               className="ve-btn ve-btn-primary"
             >
               Start a project <ArrowUpRight size={17} />
-            </a>
+            </Link>
           </Reveal>
 
           <div className="ve-contact-mark">

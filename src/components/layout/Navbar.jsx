@@ -1,50 +1,70 @@
+// Site-wide route navigation and responsive mobile menu.
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import "./Navbar.css";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Our Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Our Work", to: "/work" },
+  { label: "Services", to: "/services" },
+  { label: "Contact", to: "/contact" },
 ];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className="navbar">
-      <a href="#home" className="navbar-brand" onClick={closeMenu}>
-        <span className="brand-symbol">N</span>
-
-        <span className="brand-name">
-          NexCraftEra
-          <small>CRAFTING WHAT'S NEXT.</small>
+      {/* BRAND */}
+      <Link
+        to="/"
+        className="navbar-brand"
+        onClick={closeMenu}
+        aria-label="NexCraft home"
+      >
+        <span className="brand-mark">
+          <img
+            src="/images/nexcraft-nc-mark.png"
+            alt="NexCraft NC monogram"
+            className="brand-mark-image"
+          />
         </span>
-      </a>
+      </Link>
 
+      {/* NAVIGATION */}
       <nav
         id="main-navigation"
         className={`navbar-links ${menuOpen ? "active" : ""}`}
       >
         {navLinks.map((link) => (
-          <a key={link.label} href={link.href} onClick={closeMenu}>
+          <Link key={link.label} to={link.to} onClick={closeMenu}>
             {link.label}
-          </a>
+          </Link>
         ))}
 
-        <a href="#contact" className="navbar-mobile-cta" onClick={closeMenu}>
-          Let's Talk <ArrowUpRight size={16} />
-        </a>
+        {/* MOBILE CTA */}
+        <Link
+          to="/start-a-project"
+          className="navbar-mobile-cta"
+          onClick={closeMenu}
+        >
+          Let's Talk
+          <ArrowUpRight size={16} />
+        </Link>
       </nav>
 
-      <a href="#contact" className="navbar-cta">
-        Let's Talk <ArrowUpRight size={16} />
-      </a>
+      {/* DESKTOP CTA */}
+      <Link to="/start-a-project" className="navbar-cta">
+        Let's Talk
+        <ArrowUpRight size={16} />
+      </Link>
 
+      {/* MOBILE MENU BUTTON */}
       <button
         type="button"
         className="navbar-menu-toggle"

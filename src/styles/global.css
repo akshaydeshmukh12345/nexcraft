@@ -1,0 +1,1202 @@
+/* global styles: source sections remain in their original cascade order. */
+
+/* Source: src\index.css */
+/* =========================================================
+   NEXCRAFT — GLOBAL STYLESHEET
+   Charcoal + Forest Green + Champagne Gold
+   Design tokens, reset rules, typography, and shared global behavior.
+========================================================= */
+
+/* GOOGLE FONTS */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+/* =========================================================
+   1. GLOBAL DESIGN TOKENS
+========================================================= */
+
+:root {
+  /* BRAND COLORS */
+  --color-midnight: #102d21;
+  --color-ivory: #f5f0e6;
+  --color-forest: #173d2b;
+  --color-champagne: #b69a72;
+
+  /* EXTENDED COLORS */
+  --color-dark: #102d21;
+  --color-dark-soft: #173d2b;
+  --color-dark-card: #244b38;
+
+  --color-forest-light: #496b57;
+
+  --color-champagne-light: #d0b58d;
+  --color-champagne-dark: #92754e;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* BACKGROUND PALETTE */
+  --bg-charcoal: #1c1b22;
+  --bg-charcoal-dark: #171820;
+  --bg-primary: #102d21;
+  --bg-secondary: #173d2b;
+  --bg-card: #244b38;
+
+  /* TEXT COLORS */
+  --text-primary: #f5f0e6;
+  --text-secondary: #b9c5ba;
+  --text-muted: #829487;
+
+  /* BORDER COLORS */
+  --border-primary: rgba(245, 240, 230, 0.13);
+  --border-secondary: rgba(245, 240, 230, 0.2);
+
+  /* GLASS EFFECT */
+  --glass-bg: rgba(16, 45, 33, 0.76);
+  --glass-border: rgba(245, 240, 230, 0.13);
+  --glass-highlight: rgba(245, 240, 230, 0.06);
+
+  /* TYPOGRAPHY */
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-editorial: "Playfair Display", serif;
+
+  /* LAYOUT */
+  --navbar-height: 72px;
+  --container-width: 1440px;
+
+  /* TRANSITIONS */
+  --transition-fast: 0.25s ease;
+  --transition-normal: 0.4s ease;
+  --transition-slow: 0.7s ease;
+
+  /* SHADOWS */
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 15px 45px rgba(0, 0, 0, 0.16);
+}
+
+/* =========================================================
+   2. GLOBAL RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  background: var(--bg-charcoal);
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+
+  color: var(--color-ivory);
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* NEXCRAFT SIGNATURE BACKGROUND */
+  background:
+    radial-gradient(
+      ellipse at 100% 40%,
+      rgba(28, 65, 48, 0.55) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 0% 70%,
+      rgba(35, 33, 43, 0.75) 0%,
+      transparent 55%
+    ),
+    linear-gradient(110deg, #1c1b22 0%, #171820 42%, #102d21 100%);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* =========================================================
+   3. MEDIA & ELEMENT RESET
+========================================================= */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+::selection {
+  color: var(--color-midnight);
+  background: var(--color-champagne);
+}
+
+/* =========================================================
+   4. TYPOGRAPHY
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 100px);
+  letter-spacing: -0.065em;
+}
+
+h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  letter-spacing: -0.055em;
+}
+
+h3 {
+  font-size: clamp(25px, 3vw, 40px);
+  letter-spacing: -0.04em;
+}
+
+p {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  line-height: 1.85;
+}
+
+.text-gold {
+  color: var(--color-champagne);
+}
+
+.text-ivory {
+  color: var(--color-ivory);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* =========================================================
+   5. SIGNATURE BACKGROUND UTILITY
+========================================================= */
+
+.nexcraft-dark-bg {
+  background:
+    radial-gradient(
+      ellipse at 100% 40%,
+      rgba(28, 65, 48, 0.55) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 0% 70%,
+      rgba(35, 33, 43, 0.75) 0%,
+      transparent 55%
+    ),
+    linear-gradient(110deg, #1c1b22 0%, #171820 42%, #102d21 100%);
+
+  color: var(--color-ivory);
+}
+
+/* =========================================================
+   6. GLOBAL SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-midnight);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-forest-light);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-champagne);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-forest-light) var(--color-midnight);
+}
+
+/* =========================================================
+   7. BUTTON UTILITIES
+========================================================= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 50px;
+  padding: 0 24px;
+
+  border: 1px solid var(--color-champagne);
+  border-radius: 5px;
+
+  background: var(--color-champagne);
+  color: var(--color-midnight);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  background: var(--color-champagne-light);
+  border-color: var(--color-champagne-light);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 50px;
+  padding: 0 24px;
+
+  border: 1px solid var(--border-secondary);
+  border-radius: 5px;
+
+  background: transparent;
+  color: var(--color-ivory);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    transform var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  color: var(--color-champagne);
+  border-color: var(--color-champagne);
+}
+
+/* =========================================================
+   8. GLASS EFFECT UTILITIES
+========================================================= */
+
+.glass-effect {
+  background: var(--glass-bg);
+
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: rgba(36, 75, 56, 0.45);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(245, 240, 230, 0.12);
+  border-radius: 12px;
+}
+
+/* =========================================================
+   9. CONTAINER
+========================================================= */
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+
+  margin-right: auto;
+  margin-left: auto;
+
+  padding-right: 6%;
+  padding-left: 6%;
+}
+
+/* =========================================================
+   10. SECTION UTILITIES
+========================================================= */
+
+.section-dark {
+  background: var(--bg-charcoal);
+  color: var(--color-ivory);
+}
+
+.section-forest {
+  background: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.section-card {
+  background: var(--color-dark-card);
+  border: 1px solid var(--border-primary);
+}
+
+/* =========================================================
+   11. FOCUS & ACCESSIBILITY
+========================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 4px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* =========================================================
+   12. MAIN CONTENT
+========================================================= */
+
+main {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   13. TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+  :root {
+    --navbar-height: 68px;
+  }
+
+  .container {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+}
+
+/* =========================================================
+   14. MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  body {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: clamp(42px, 10vw, 68px);
+  }
+
+  h2 {
+    font-size: clamp(34px, 8vw, 52px);
+  }
+
+  .container {
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+}
+
+/* =========================================================
+   15. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  :root {
+    --navbar-height: 64px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 11vw, 54px);
+  }
+
+  h2 {
+    font-size: clamp(30px, 9vw, 42px);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   16. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Source: src\components\layout\Navbar.css */
+/* =========================================
+   NEXCRAFT — NAVBAR
+   Dark Charcoal + Forest Green Theme
+   Shared desktop navigation, mobile menu, and brand styling.
+========================================= */
+
+/* Main Navbar */
+.navbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  width: min(calc(100vw - 80px), 1440px);
+  min-height: 74px;
+  padding: 10px 32px;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 45%,
+      rgba(24, 65, 46, 0.38) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      110deg,
+      rgba(17, 18, 25, 0.96) 0%,
+      rgba(22, 23, 31, 0.94) 48%,
+      rgba(20, 37, 31, 0.96) 100%
+    );
+
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+
+  border: 1px solid rgba(245, 240, 230, 0.13);
+  border-radius: 999px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(245, 240, 230, 0.04);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Brand */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+
+  width: fit-content;
+
+  text-decoration: none;
+}
+
+.brand-mark {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: block;
+  overflow: hidden;
+
+  border: 1px solid rgba(182, 154, 114, 0.35);
+  border-radius: 13px;
+
+  background: rgba(73, 107, 87, 0.16);
+
+  transition: all 0.3s ease;
+}
+
+.brand-mark-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.navbar-brand:hover .brand-mark {
+  background: rgba(182, 154, 114, 0.14);
+  border-color: #b69a72;
+  transform: translateY(-2px);
+}
+
+/* Desktop Navigation */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  padding: 7px;
+
+  border: 1px solid rgba(245, 240, 230, 0.1);
+  border-radius: 999px;
+
+  background: rgba(245, 240, 230, 0.045);
+}
+
+.navbar-links > a {
+  position: relative;
+
+  padding: 12px 17px;
+
+  color: rgba(245, 240, 230, 0.72);
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.navbar-links > a:hover {
+  color: #f5f0e6;
+}
+
+.navbar-links > a:not(.navbar-mobile-cta)::after {
+  content: "";
+
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  bottom: 5px;
+
+  height: 1px;
+
+  background: #b69a72;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.25s ease;
+}
+
+.navbar-links > a:not(.navbar-mobile-cta):hover::after {
+  transform: scaleX(1);
+}
+
+/* Desktop CTA */
+.navbar-cta {
+  justify-self: end;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 50px;
+  padding: 0 23px;
+
+  border: 1px solid rgba(208, 181, 141, 0.65);
+  border-radius: 999px;
+
+  background: #b69a72;
+  color: #17251d;
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+
+  transition: all 0.3s ease;
+}
+
+.navbar-cta:hover {
+  background: #d0b58d;
+  border-color: #d0b58d;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 7px 22px rgba(182, 154, 114, 0.2);
+}
+
+/* Mobile CTA — hidden on desktop */
+.navbar-links > .navbar-mobile-cta {
+  display: none;
+}
+
+/* Mobile Menu Toggle — hidden on desktop */
+.navbar-menu-toggle {
+  display: none;
+
+  width: 43px;
+  height: 43px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(245, 240, 230, 0.15);
+  border-radius: 50%;
+
+  background: rgba(245, 240, 230, 0.06);
+  color: #f5f0e6;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.navbar-menu-toggle:hover {
+  background: rgba(182, 154, 114, 0.16);
+  border-color: rgba(182, 154, 114, 0.5);
+}
+
+/* =========================================
+   TABLET + MOBILE
+========================================= */
+
+@media (max-width: 1000px) {
+  .navbar {
+    width: calc(100vw - 40px);
+    min-height: 68px;
+    padding: 10px 18px;
+
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+
+    padding: 14px;
+
+    border: 1px solid rgba(245, 240, 230, 0.13);
+    border-radius: 22px;
+
+    background:
+      radial-gradient(
+        ellipse at 85% 45%,
+        rgba(24, 65, 46, 0.38) 0%,
+        transparent 55%
+      ),
+      linear-gradient(110deg, #111219 0%, #16171f 48%, #14251f 100%);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-8px);
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .navbar-links.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+  }
+
+  .navbar-links > a {
+    padding: 14px 16px;
+    border-radius: 10px;
+  }
+
+  .navbar-links > a:hover {
+    background: rgba(245, 240, 230, 0.06);
+  }
+
+  .navbar-links > a:not(.navbar-mobile-cta)::after {
+    display: none;
+  }
+
+  .navbar-links > .navbar-mobile-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 5px;
+
+    background: #b69a72;
+    color: #17251d;
+
+    font-weight: 650;
+  }
+
+  .navbar-links > .navbar-mobile-cta:hover {
+    background: #d0b58d;
+  }
+
+  .navbar-cta {
+    display: none;
+  }
+
+  .navbar-menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .navbar {
+    top: 10px;
+
+    width: calc(100vw - 24px);
+    min-height: 62px;
+
+    padding: 8px 12px;
+  }
+
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+  }
+
+  .navbar-menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navbar-links {
+    top: calc(100% + 10px);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Source: src\components\layout\Footer.css */
+/* =========================================
+   NEXCRAFTCLUB — PREMIUM FOOTER
+   Shared footer layout, project CTA, links, and responsive states.
+========================================= */
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 8% 25px;
+  background: var(--color-midnight);
+  color: var(--color-ivory);
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* TOP SECTION */
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 10%;
+  padding-bottom: 90px;
+}
+
+.footer-brand-block {
+  max-width: 490px;
+}
+
+.footer-eyebrow {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--color-champagne);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.footer-brand {
+  position: relative;
+  display: block;
+  width: 190px;
+  height: 110px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.footer-brand-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 190px;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+
+.footer-description {
+  max-width: 380px;
+  margin: 0;
+  color: rgba(243, 240, 233, 0.58);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* FOOTER LINKS */
+
+.footer-links-group {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 35px;
+  padding-top: 12px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.footer-column-title {
+  margin-bottom: 10px;
+  color: var(--color-champagne);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.footer-column a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(243, 240, 233, 0.68);
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.footer-column a svg {
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: all 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: var(--color-champagne);
+  transform: translateX(4px);
+}
+
+.footer-column a:hover svg {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* CTA SECTION */
+
+.footer-cta {
+  position: relative;
+  padding: 55px 0 65px;
+  border-top: 1px solid rgba(243, 240, 233, 0.15);
+  border-bottom: 1px solid rgba(243, 240, 233, 0.15);
+}
+
+.footer-cta-content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-cta-content h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.075em;
+}
+
+.footer-cta-content h2 span {
+  color: var(--color-champagne);
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.footer-cta-button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 58px;
+  padding: 0 25px;
+  border: 1px solid var(--color-champagne);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    gap 0.3s ease;
+}
+
+.footer-cta-button:hover {
+  gap: 30px;
+  background: var(--color-champagne);
+  color: var(--color-midnight);
+}
+
+/* BOTTOM BAR */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 25px;
+}
+
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-back-top:hover {
+  color: var(--color-champagne);
+}
+
+.footer-back-top svg {
+  transform: rotate(-45deg);
+}
+
+.footer-copyright,
+.footer-made {
+  color: rgba(243, 240, 233, 0.45);
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.footer-made span {
+  padding-left: 5px;
+  color: var(--color-champagne);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .site-footer {
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .footer-links-group {
+    max-width: 550px;
+  }
+
+  .footer-cta-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 65px 6% 22px;
+  }
+
+  .footer-top {
+    padding-bottom: 60px;
+  }
+
+  .footer-links-group {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .footer-column {
+    gap: 16px;
+  }
+
+  .footer-cta {
+    padding: 45px 0;
+  }
+
+  .footer-cta-content h2 {
+    font-size: clamp(38px, 9vw, 56px);
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-brand {
+    width: 170px;
+    height: 98px;
+  }
+
+  .footer-brand-image {
+    width: 170px;
+  }
+
+  .footer-links-group {
+    gap: 12px;
+  }
+
+  .footer-column a {
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-column a,
+  .footer-column a svg,
+  .footer-cta-button,
+  .footer-back-top {
+    transition: none;
+  }
+}

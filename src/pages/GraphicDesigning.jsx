@@ -1,4 +1,6 @@
+// Graphic design service page, from visual identity services to delivery process.
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -13,10 +15,7 @@ import {
   Sparkles,
   Figma,
   Image,
-  WandSparkles,
 } from "lucide-react";
-
-import "./GraphicDesigning.css";
 
 const services = [
   {
@@ -124,7 +123,7 @@ function DesignArtwork() {
 
       <div className="gd-art-glow" />
 
-      <div className="gd-logo-guides">
+      <div className="gd-canvas-guides">
         <div className="gd-guide gd-guide-one" />
         <div className="gd-guide gd-guide-two" />
         <div className="gd-guide gd-guide-three" />
@@ -133,7 +132,7 @@ function DesignArtwork() {
       </div>
 
       <motion.div
-        className="gd-logo-stage"
+        className="gd-design-board"
         initial={{ opacity: 0, scale: 0.8, rotate: -8, y: 35 }}
         animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
         transition={{
@@ -142,10 +141,41 @@ function DesignArtwork() {
           ease: [0.16, 1, 0.3, 1],
         }}
       >
-        <div className="gd-logo-disc">
-          <span className="gd-logo-letter">N</span>
-          <span className="gd-logo-orbit" />
-          <span className="gd-logo-dot" />
+        <div className="gd-board-window">
+          <div className="gd-board-toolbar">
+            <div className="gd-board-window-dots">
+              <i />
+              <i />
+              <i />
+            </div>
+            <span>STUDIO / CANVAS 01</span>
+            <Figma size={14} aria-hidden="true" />
+          </div>
+
+          <div className="gd-board-artboard">
+            <div className="gd-board-arch" />
+            <div className="gd-board-sun" />
+            <div className="gd-board-orbit" />
+            <div className="gd-board-copy">
+              <span>VISUAL STUDY / 01</span>
+              <strong>
+                MAKE
+                <br />
+                IT <em>MATTER.</em>
+              </strong>
+            </div>
+            <span className="gd-board-note">DESIGN WITH INTENT</span>
+          </div>
+
+          <div className="gd-board-footer">
+            <div className="gd-board-tools" aria-hidden="true">
+              <MousePointer2 size={13} />
+              <PenTool size={13} />
+              <Type size={13} />
+              <Layers3 size={13} />
+            </div>
+            <span>ARTBOARD 01</span>
+          </div>
         </div>
       </motion.div>
 
@@ -310,7 +340,7 @@ function Hero() {
 
 function IntroSection() {
   return (
-    <section className="gd-section gd-intro">
+    <section className="gd-section gd-intro editorial-paper-surface">
       <div className="gd-container">
         <div className="gd-section-label">
           <span>OUR POINT OF VIEW / 01</span>
@@ -469,7 +499,7 @@ function ProcessSection() {
 
 function CapabilitiesSection() {
   return (
-    <section className="gd-section gd-capabilities">
+    <section className="gd-section gd-capabilities editorial-paper-surface editorial-paper-surface--microgrid">
       <div className="gd-container gd-capabilities-grid">
         <div>
           <div className="gd-section-label">
@@ -531,9 +561,9 @@ function FinalCTA() {
             Have a brand to build or a creative idea to bring to life? Let's
             create something worth remembering.
           </p>
-          <a href="/#contact" className="gd-button gd-button-primary">
+          <Link to="/start-a-project" className="gd-button gd-button-primary">
             Start a Conversation <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>
