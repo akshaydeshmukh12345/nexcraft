@@ -1,45 +1,84 @@
-# React + Vite
+# NexCraft
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Three independent apps that share one JSON API:
 
-Currently, two official plugins are available:
+```
+NC/
+├─ client/   Public marketing website (React + Vite)  → http://localhost:5173
+├─ admin/    Private studio console (React + Vite)    → http://localhost:5174
+└─ server/   Express + MongoDB API                     → http://localhost:5000
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The public site never bundles or imports admin code, and the console never
+imports server code. They only share the HTTP JSON contract.
 
-## React Compiler
+## 1. API
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```powershell
+cd NC/server
+copy .env.example .env      # first time: set MONGO_URI, JWT_SECRET
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Create the first administrator:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```powershell
+npm run create-admin -- "Your Name" you@example.com "StrongPassword123"
+```
 
-## NexCraft business pages
+## 2. Public website
 
-The client includes routes for About, Services, Portfolio, Reviews, FAQs,
-Process, Contact, Start a Project, Privacy, Terms, and the enquiry confirmation
-screen. Portfolio and testimonial content are intentionally empty until
-approved records are supplied. The existing homepage work illustrations are
-labelled as concepts rather than client projects.
+```powershell
+cd NC/client
+npm install
+npm run dev                 # http://localhost:5173
+npm run build               # static output in client/dist
+```
 
-### Enquiry submission integration
+Public content is static (`src/data/serviceCatalog.js`); the only API calls are
+`POST /api/enquiries` and `GET /api/health`.
 
-The Start a Project form currently validates fields in the browser only. It
-does not transmit or persist form data, and it must not be presented as a
-working submission flow until a backend endpoint is implemented.
+## 3. Admin console (separate app)
 
-The Express server currently exposes health endpoints only. Before enabling
-submissions, add a validated `POST /api/enquiries` endpoint that:
+```powershell
+cd NC/admin
+npm install
+npm run dev                 # http://localhost:5174
+npm run build               # static output in admin/dist
+```
 
-- validates and limits all submitted fields server-side;
-- applies appropriate spam controls and rate limiting;
-- persists enquiries only after the MongoDB connection is confirmed;
-- returns a success response and reference only after persistence succeeds;
-- returns clear non-success responses on validation or storage failures.
+Environment (`.env`, optional):
 
-Only navigate to the enquiry confirmation page after that successful response.
-Before launch, confirm data retention, access controls, privacy wording, CORS
-origins, and any verified notification recipient/configuration. Do not put
-credentials in the client or add an external form/email provider without
-approval.
+```
+VITE_API_BASE_URL=http://localhost:5000
+VITE_PUBLIC_SITE_URL=http://localhost:5173
+```
+
+Sign in at `http://localhost:5174/login`.
+
+Because the console is a separate deployment, point its host at `admin/dist`
+(e.g. `admin.example.com`) and keep the public site on `example.com`. Add the
+console origin to the API's `ADMIN_URL` so CORS allows it:
+
+```
+CLIENT_URL=https://example.com,https://www.example.com
+ADMIN_URL=https://admin.example.com
+```
+
+## Routes
+
+Public website: `/`, `/about`, `/work`, `/services`, `/services/*`, `/faq`,
+`/reviews`, `/process`, `/contact`, `/start-project`, `/privacy`, `/terms`.
+There is no `/admin` route on the public site anymore.
+
+Admin console: `/login`, `/` (dashboard), `/enquiries`, `/contacts`,
+`/portfolio`, `/testimonials`, `/faqs`.
+
+## Security notes
+
+- Admin routes require a `Bearer` JWT; the console stores it in `localStorage`.
+- Login attempts are limited per IP + email; public form submissions are rate
+  limited as well.
+- Update requests are validated and whitelisted on the server; public reads only
+  return published/active content.
